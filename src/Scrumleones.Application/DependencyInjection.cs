@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.AddHttpClient<ISubmissionService, SubmissionService>();
 
         services.AddScoped<IReportService, ReportService>();
+        services.AddScoped<IInvoiceProcessingService, InvoiceProcessingService>();
 
         return services;
     }

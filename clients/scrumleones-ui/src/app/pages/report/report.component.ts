@@ -61,6 +61,16 @@ export class ReportComponent {
   submitReport(): void {
     this.submitting = true;
     this.submissionResult = null;
-    this.reportApi.submit();
+    this.reportApi.submit().subscribe({
+      next: (result: SubmissionResponse) => {
+        this.submissionResult = result;
+        this.submitting = false;
+        this.snackBar.open(result.message, 'Close', { duration: 5000 });
+      },
+      error: (err: Error) => {
+        this.submitting = false;
+        this.snackBar.open(`Submission failed: ${err.message}`, 'Close', { duration: 5000 });
+      }
+    });
   }
 }

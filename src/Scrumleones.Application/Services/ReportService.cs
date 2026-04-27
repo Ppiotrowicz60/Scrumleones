@@ -45,7 +45,7 @@ public class ReportService : IReportService
         report.Vendors = vendors.Select(v => new VendorSummary
         {
             VendorId = v.VendorId,
-            VendorName = v.VendorName,
+            VendorName = v.Vendor_name,
             Email = template.IncludeVendorDetails ? v.Email : null,
             InvoiceCount = invoices.Count(i => i.VendorId == v.VendorId),
             TotalAmount = invoices.Where(i => i.VendorId == v.VendorId).Sum(i => (decimal)i.TotalAmount)
