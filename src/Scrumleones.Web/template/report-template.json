@@ -1,0 +1,13 @@
+{
+  "reportTitle": "Invoice Processing Report",
+  "currency": "PLN",
+  "dateFormat": "yyyy-MM-dd",
+  "includeVendorDetails": true,
+  "includePurchaseOrderLines": true,
+  "summaryFields": [
+    "totalVendors",
+    "totalPurchaseOrders",
+    "totalInvoices",
+    "totalAmount"
+  ]
+}
