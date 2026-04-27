@@ -16,6 +16,8 @@ public class PurchaseOrderRepository : IPurchaseOrderRepository
     {
         return await _context.PurchaseOrders
             .Include(po => po.Vendor)
+            .Include(po => po.Lines)
+            .ThenInclude(l => l.Product)
             .ToListAsync();
     }
 }
